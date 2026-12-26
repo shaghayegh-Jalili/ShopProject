@@ -1,9 +1,10 @@
-from django.http import HttpResponse
 from django.shortcuts import render
+from . models import Product
 
 
 def index(request):
-    return render(request,'index.html')
+    products = Product.objects.all() #we use this variable in order to use django orm and making queries
+    return render(request,'index.html', {'products': products})
     # return redirect(reverse("shop:store"))
 
 
