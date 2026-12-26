@@ -1,5 +1,5 @@
-from django.contrib.auth.models import User
 from django.db import models
+from django.conf import settings
 
 class BaseModelManager(models.Manager):
     def get_queryset(self):
@@ -31,7 +31,7 @@ class Product(BaseModel):
     title = models.CharField(max_length=100)
     content = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    image = models.ImageField()
+    image = models.ImageField(upload_to='image/product')
     quantity = models.PositiveIntegerField()
     status = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True) # the difference between auto now and auto now add is that auto now add is unchangeable
@@ -42,11 +42,11 @@ class Product(BaseModel):
 class Cart(BaseModel):
     quantity = models.PositiveIntegerField()
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
 class Order(BaseModel):
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     status = models.BooleanField(null=True)
     created = models.DateTimeField(auto_now_add=True)
 
